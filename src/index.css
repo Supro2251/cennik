@@ -26,7 +26,15 @@
       radial-gradient(circle at 46% 88%, rgba(226, 179, 89, 0.2) 1.5px, transparent 2px),
       radial-gradient(circle at 78% 92%, rgba(226, 179, 89, 0.18) 1.5px, transparent 2px);
     background-size: 460px 460px;
-    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  article {
+    touch-action: manipulation;
   }
 }
 

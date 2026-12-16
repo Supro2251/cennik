@@ -89,7 +89,7 @@ export function OrderCalculator({
       className="rounded-2xl bg-white border border-[#eadcc8] shadow-[0_12px_32px_rgba(74,8,26,0.09)] overflow-hidden lg:sticky lg:top-6"
     >
       {/* Header */}
-      <div className="bg-[#4b071a] px-5 py-4 flex items-center justify-between gap-3">
+      <div className="bg-[#4b071a] px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="shrink-0 text-[#eab338]">
             <Calculator className="w-5 h-5" aria-hidden="true" />
@@ -108,7 +108,7 @@ export function OrderCalculator({
             setCopyState('idle');
           }}
           aria-label="Vynulovať objednávku"
-          className="inline-flex flex-col items-center justify-center rounded-xl bg-[#61152a] border border-[#7c273e] px-3 py-1.5 text-[11px] font-semibold text-[#f8e7ea] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#751b34] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#eab338] cursor-pointer"
+          className="inline-flex flex-col items-center justify-center rounded-xl bg-[#61152a] border border-[#7c273e] min-h-[44px] px-3.5 py-1.5 text-[11px] font-semibold text-[#f8e7ea] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#751b34] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#eab338] cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5 mb-0.5" aria-hidden="true" />
           <span>Vynulovať</span>
@@ -116,7 +116,7 @@ export function OrderCalculator({
       </div>
 
       {/* Body */}
-      <div className="p-5">
+      <div className="p-4 sm:p-5">
         {lines.length === 0 ? (
           <div className="py-6 text-center">
             <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#f5ede1] text-[#8d6166]">
@@ -130,9 +130,9 @@ export function OrderCalculator({
             </p>
           </div>
         ) : (
-          <ul className="max-h-[320px] overflow-y-auto divide-y divide-[#f2e8da] -mx-1 px-1">
+          <ul className="max-h-[48dvh] lg:max-h-[340px] overflow-y-auto divide-y divide-[#f2e8da] -mx-1 px-1">
             {lines.map(({ item, quantity }) => (
-              <li key={item.id} className="py-3 first:pt-1 last:pb-2 flex items-start justify-between gap-3">
+              <li key={item.id} className="py-3 first:pt-1 last:pb-2 flex items-start justify-between gap-2.5">
                 <div className="min-w-0 flex-1">
                   <p className="text-[13.5px] font-semibold text-[#4a081a] leading-snug">
                     {item.name}
@@ -152,9 +152,9 @@ export function OrderCalculator({
                       type="button"
                       onClick={() => onDecrement(item.id)}
                       aria-label={`Znížiť počet ${item.name}`}
-                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#e5d6c3] bg-[#fbf7ef] text-[#4a081a] transition-colors hover:bg-[#f2e6d5] active:scale-95 cursor-pointer"
+                      className="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-lg border border-[#e5d6c3] bg-[#fbf7ef] text-[#4a081a] transition-colors hover:bg-[#f2e6d5] active:scale-95 cursor-pointer"
                     >
-                      <Minus className="w-3.5 h-3.5" aria-hidden="true" />
+                      <Minus className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                     </button>
                     <span className="w-6 text-center text-xs font-bold text-[#4a081a] tabular-nums">
                       {quantity}
@@ -163,17 +163,17 @@ export function OrderCalculator({
                       type="button"
                       onClick={() => onIncrement(item.id)}
                       aria-label={`Zvýšiť počet ${item.name}`}
-                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#e5d6c3] bg-[#fbf7ef] text-[#4a081a] transition-colors hover:bg-[#f2e6d5] active:scale-95 cursor-pointer"
+                      className="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-lg border border-[#e5d6c3] bg-[#fbf7ef] text-[#4a081a] transition-colors hover:bg-[#f2e6d5] active:scale-95 cursor-pointer"
                     >
-                      <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                      <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
                       onClick={() => onRemove(item.id)}
                       aria-label={`Odstrániť ${item.name}`}
-                      className="ml-0.5 flex h-7 w-7 items-center justify-center rounded-lg text-[#9e837a] transition-colors hover:bg-[#f9ecee] hover:text-[#7d142b] cursor-pointer"
+                      className="ml-0.5 flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-lg text-[#9e837a] transition-colors hover:bg-[#f9ecee] hover:text-[#7d142b] active:scale-95 cursor-pointer"
                     >
-                      <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -191,7 +191,7 @@ export function OrderCalculator({
 
           <div className="flex items-baseline justify-between gap-2">
             <span className="text-[15px] font-bold text-[#4a081a]">Spolu na úhradu:</span>
-            <span className="font-serif text-[28px] font-extrabold text-[#4f081b] leading-none tabular-nums">
+            <span className="font-serif text-[26px] sm:text-[28px] font-extrabold text-[#4f081b] leading-none tabular-nums">
               {formatEuro(totalCents)}
             </span>
           </div>
@@ -201,7 +201,7 @@ export function OrderCalculator({
         <button
           type="button"
           onClick={handleCopySummary}
-          className="mt-5 w-full flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-b from-[#e48610] to-[#cc6d06] px-4 py-3 text-[13.5px] font-bold text-white shadow-[0_4px_12px_rgba(204,109,6,0.28)] transition-all duration-150 hover:from-[#eb8f18] hover:to-[#d67408] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc6d06] cursor-pointer"
+          className="mt-5 w-full min-h-[48px] flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-b from-[#e48610] to-[#cc6d06] px-4 py-3 text-[13.5px] font-bold text-white shadow-[0_4px_12px_rgba(204,109,6,0.28)] transition-all duration-150 hover:from-[#eb8f18] hover:to-[#d67408] active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc6d06] cursor-pointer"
         >
           {copyState === 'copied' ? (
             <>

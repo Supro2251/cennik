@@ -31,7 +31,7 @@ export const SINGLE_ITEMS: MenuItem[] = [
     id: 'punc',
     name: 'Punč',
     description: 'Horúci vianočný punč s korením a ovocím',
-    priceCents: 200,
+    priceCents: 150,
     category: 'single',
   },
   {
@@ -57,7 +57,8 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'nice-price-kombo',
     name: 'Nice price kombo',
     description: 'Zapekačka + medovníky alebo linecké + punč',
-    priceCents: 600,
+    // 2,50 + 2,50 + 1,50 - 0,50 = 6,00 €
+    priceCents: priceById.zapekacky + priceById.medovniky + priceById.punc - COMBO_DISCOUNT_CENTS,
     category: 'menu',
     featured: true,
     badgeLabel: 'TOP VÝBER',
@@ -66,7 +67,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'zapekacka-strudla-punc',
     name: 'Zapekačka + štrúdľa + punč',
     description: 'Sýte slané aj sladké kombo s horúcim punčom',
-    // 2,50 + 1,00 + 2,00 - 0,50 = 5,00 €
+    // 2,50 + 1,00 + 1,50 - 0,50 = 4,50 €
     priceCents: priceById.zapekacky + priceById.strudla + priceById.punc - COMBO_DISCOUNT_CENTS,
     category: 'menu',
     badgeLabel: 'VÝHODNÉ',
@@ -75,7 +76,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'medovniky-punc',
     name: 'Medovníky + punč',
     description: 'Voňavé medovníčky a teplý vianočný punč',
-    // 2,50 + 2,00 - 0,50 = 4,00 €
+    // 2,50 + 1,50 - 0,50 = 3,50 €
     priceCents: priceById.medovniky + priceById.punc - COMBO_DISCOUNT_CENTS,
     category: 'menu',
   },
@@ -83,14 +84,15 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'zapekacka-punc',
     name: 'Zapekačka + punč',
     description: 'Chrumkavá zapečená bagetka a horúci punč',
-    priceCents: 400,
+    // 2,50 + 1,50 - 0,50 = 3,50 €
+    priceCents: priceById.zapekacky + priceById.punc - COMBO_DISCOUNT_CENTS,
     category: 'menu',
   },
   {
     id: 'linecke-punc',
     name: 'Linecké + punč',
     description: 'Tradičné linecké koláčiky s džemom a punč',
-    // 2,50 + 2,00 - 0,50 = 4,00 €
+    // 2,50 + 1,50 - 0,50 = 3,50 €
     priceCents: priceById.linecke + priceById.punc - COMBO_DISCOUNT_CENTS,
     category: 'menu',
   },
@@ -98,7 +100,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'strudla-punc',
     name: 'Štrúdľa + punč',
     description: 'Domáca ťahaná štrúdľa a voňavý punč',
-    // 1,00 + 2,00 - 0,50 = 2,50 €
+    // 1,00 + 1,50 - 0,50 = 2,00 €
     priceCents: priceById.strudla + priceById.punc - COMBO_DISCOUNT_CENTS,
     category: 'menu',
   },
