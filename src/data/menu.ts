@@ -38,7 +38,7 @@ export const SINGLE_ITEMS: MenuItem[] = [
     id: 'zapekacky',
     name: 'Zapekačky',
     description: 'Teplá chrumkavá zapekačka so syrom a oblohou',
-    priceCents: 250,
+    priceCents: 150,
     category: 'single',
   },
   {
@@ -57,7 +57,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'nice-price-kombo',
     name: 'Nice price kombo',
     description: 'Zapekačka + medovníky alebo linecké + punč',
-    // 2,50 + 2,50 + 1,50 - 0,50 = 6,00 €
+    // 1,50 + 2,50 + 1,50 - 0,50 = 5,00 €
     priceCents: priceById.zapekacky + priceById.medovniky + priceById.punc - COMBO_DISCOUNT_CENTS,
     category: 'menu',
     featured: true,
@@ -67,7 +67,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'zapekacka-strudla-punc',
     name: 'Zapekačka + štrúdľa + punč',
     description: 'Sýte slané aj sladké kombo s horúcim punčom',
-    // 2,50 + 1,00 + 1,50 - 0,50 = 4,50 €
+    // 1,50 + 1,00 + 1,50 - 0,50 = 3,50 €
     priceCents: priceById.zapekacky + priceById.strudla + priceById.punc - COMBO_DISCOUNT_CENTS,
     category: 'menu',
     badgeLabel: 'VÝHODNÉ',
@@ -84,7 +84,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'zapekacka-punc',
     name: 'Zapekačka + punč',
     description: 'Chrumkavá zapečená bagetka a horúci punč',
-    // 2,50 + 1,50 - 0,50 = 3,50 €
+    // 1,50 + 1,50 - 0,50 = 2,50 €
     priceCents: priceById.zapekacky + priceById.punc - COMBO_DISCOUNT_CENTS,
     category: 'menu',
   },
